@@ -2,6 +2,7 @@
 import { Command } from 'commander';
 import { sourcemapsUpload } from './commands/sourcemaps-upload';
 import { dartSymbolsUpload } from './commands/dart-symbols-upload';
+import { androidMappingUpload } from './commands/android-mapping-upload';
 import pc from 'picocolors';
 
 const pkg = require('../package.json');
@@ -58,6 +59,34 @@ dartSymbols
     try {
       await dartSymbolsUpload({
         directory,
+        project: options.project,
+        release: options.release,
+        token: options.token,
+        apiUrl: options.apiUrl,
+        dryRun: options.dryRun,
+      });
+    } catch (err: any) {
+      console.error(pc.red(`\nerror: ${err.message}`));
+      process.exit(1);
+    }
+  });
+
+const androidMapping = program
+  .command('android-mapping')
+  .description('Manage the R8 / ProGuard mapping files of minified Android release builds');
+
+androidMapping
+  .command('upload <path>')
+  .description('Upload a mapping.txt (or the first mapping.txt in a folder) so Java/Kotlin crashes show real names and lines')
+  .option('--project <id>', 'Project ID (copy from the Trace project page). Falls back to ABROVA_TRACE_PROJECT env var')
+  .option('--release <version>', 'The release your app passes to the Trace SDK (e.g. "myapp@1.2.0+15"); needed for builds before Android Gradle Plugin 9')
+  .option('--token <token>', 'Personal access token (ab_pat_xxx). Falls back to ABROVA_TRACE_TOKEN env var')
+  .option('--api-url <url>', 'Override Trace API URL (default: https://trace.abrova.ir, or ABROVA_TRACE_API_URL env var)')
+  .option('--dry-run', 'Show what would be uploaded without sending it', false)
+  .action(async (path: string, options: any) => {
+    try {
+      await androidMappingUpload({
+        path,
         project: options.project,
         release: options.release,
         token: options.token,

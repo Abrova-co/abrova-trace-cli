@@ -77,6 +77,23 @@ npx abrova-trace dart-symbols upload build/symbols
 
 It takes the same `--project`, `--token`, `--api-url` and `--dry-run` options. Each file is sent gzipped, one per request (up to 50 MB gzipped).
 
+### Android mapping files (minified Android release builds)
+
+```
+abrova-trace android-mapping upload <path> [options]
+```
+
+A release build with minify on (R8 or ProGuard; Flutter turns it on for Android release builds) renames classes and methods, so its Java and Kotlin crashes are hard to read. Upload the build's `mapping.txt` and Abrova Trace shows those crashes with the real class, method and file names and lines. `<path>` is the file, or a folder with a `mapping.txt` in it. Crashes that came in before the upload are made readable too.
+
+Give `--release` the same release your app passes to the Trace SDK: builds made with Android Gradle Plugin 8 or older are matched by it. Builds made with Android Gradle Plugin 9 or newer write the mapping's id into their crashes and are matched by that as well.
+
+```
+flutter build apk --release
+npx abrova-trace android-mapping upload build/app/outputs/mapping/release/mapping.txt --release "myapp@1.2.0+15"
+```
+
+For a native Android app the file is in `app/build/outputs/mapping/release/`. It takes the same `--project`, `--token`, `--api-url` and `--dry-run` options. The file is sent gzipped (up to 150 MB gzipped).
+
 ## License
 
 MIT, see LICENSE

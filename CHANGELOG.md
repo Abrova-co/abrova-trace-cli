@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 - 2026-12-04
+
+- `abrova-trace android-mapping upload <path>` uploads the mapping file of a minified Android release build (R8 or ProGuard `mapping.txt`), so its Java and Kotlin crashes show real class, method and file names and lines. `--release` takes the release your app passes to the Trace SDK.
+
 ## 0.2.0 - 2026-12-03
 
 - `abrova-trace dart-symbols upload <directory>` uploads the Dart symbols of an obfuscated Flutter build (the `--split-debug-info` folder), so its crashes show function names, files and lines.

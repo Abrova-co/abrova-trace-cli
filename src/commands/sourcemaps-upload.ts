@@ -93,7 +93,7 @@ export async function sourcemapsUpload(opts: UploadOptions): Promise<void> {
 
 // ─── helpers ─────────────────────────────────────────────────────────────
 
-function resolveToken(explicit?: string): string {
+export function resolveToken(explicit?: string): string {
   const token = explicit || process.env.ABROVA_TRACE_TOKEN;
   if (!token) {
     throw new Error(
@@ -110,7 +110,7 @@ function resolveToken(explicit?: string): string {
   return token;
 }
 
-function resolveApiUrl(explicit?: string): string {
+export function resolveApiUrl(explicit?: string): string {
   return explicit || process.env.ABROVA_TRACE_API_URL || DEFAULT_API_URL;
 }
 
@@ -119,7 +119,7 @@ function resolveApiUrl(explicit?: string): string {
  * env var → legacy ABROVA_TRACE_DSN env var (kept so existing CI configs
  * don't break silently). Explicit --dsn is handled at the cli layer.
  */
-function resolveProject(explicit?: string): string {
+export function resolveProject(explicit?: string): string {
   const projectId =
     explicit ||
     process.env.ABROVA_TRACE_PROJECT ||
@@ -184,7 +184,7 @@ export function splitIntoParts<T extends { size: number }>(files: T[], maxBytes 
  * implementation plays nicer with large multipart requests + gives us
  * `getLengthSync()` for Content-Length (Abrova's nginx wants it).
  */
-function postFormData(
+export function postFormData(
   url: string,
   form: FormData,
   token: string,
@@ -216,7 +216,7 @@ function postFormData(
   });
 }
 
-function safeParse(s: string): any {
+export function safeParse(s: string): any {
   try {
     return JSON.parse(s);
   } catch {
@@ -224,7 +224,7 @@ function safeParse(s: string): any {
   }
 }
 
-function humanBytes(n: number): string {
+export function humanBytes(n: number): string {
   if (n < 1024) return `${n} B`;
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
   return `${(n / 1024 / 1024).toFixed(1)} MB`;

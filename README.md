@@ -62,6 +62,21 @@ npm run build
 npx abrova-trace sourcemaps upload .next/static/chunks --release "$NEXT_PUBLIC_APP_VERSION"
 ```
 
+### Dart symbols (obfuscated Flutter builds)
+
+```
+abrova-trace dart-symbols upload <directory> [options]
+```
+
+A Flutter build made with `--obfuscate --split-debug-info=<directory>` reports crashes without names. Upload the `.symbols` files of that directory and Abrova Trace shows the crashes with function names, files and lines. Files are matched by the build id inside them, so `--release` is optional, and crashes that came in before the upload are made readable too.
+
+```
+flutter build apk --release --obfuscate --split-debug-info=build/symbols
+npx abrova-trace dart-symbols upload build/symbols
+```
+
+It takes the same `--project`, `--token`, `--api-url` and `--dry-run` options. Each file is sent gzipped, one per request (up to 50 MB gzipped).
+
 ## License
 
 MIT, see LICENSE

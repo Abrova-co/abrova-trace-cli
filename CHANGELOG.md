@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 - 2026-12-03
+
+- `abrova-trace dart-symbols upload <directory>` uploads the Dart symbols of an obfuscated Flutter build (the `--split-debug-info` folder), so its crashes show function names, files and lines.
+
 ## 0.1.3 - 2026-11-16
 
 - The "no token" messages link the token page directly: https://console.abrova.ir/dashboard/account/tokens.

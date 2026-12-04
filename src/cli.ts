@@ -52,6 +52,7 @@ dartSymbols
   .description('Upload every .symbols file in <directory> (the --split-debug-info folder) so crashes show names and lines')
   .option('--project <id>', 'Project ID (copy from the Trace project page). Falls back to ABROVA_TRACE_PROJECT env var')
   .option('--release <version>', 'Release version of this build (optional; the build id inside each file is what matches)')
+  .option('--obfuscation-map <file>', 'The build\'s obfuscation map (--save-obfuscation-map); default: obfuscation.map.json in <directory>')
   .option('--token <token>', 'Personal access token (ab_pat_xxx). Falls back to ABROVA_TRACE_TOKEN env var')
   .option('--api-url <url>', 'Override Trace API URL (default: https://trace.abrova.ir, or ABROVA_TRACE_API_URL env var)')
   .option('--dry-run', 'List files that would be uploaded without sending them', false)
@@ -59,6 +60,7 @@ dartSymbols
     try {
       await dartSymbolsUpload({
         directory,
+        obfuscationMap: options.obfuscationMap,
         project: options.project,
         release: options.release,
         token: options.token,

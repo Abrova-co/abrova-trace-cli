@@ -75,6 +75,14 @@ flutter build apk --release --obfuscate --split-debug-info=build/symbols
 npx abrova-trace dart-symbols upload build/symbols
 ```
 
+Add `--extra-gen-snapshot-options=--save-obfuscation-map=build/symbols/obfuscation.map.json` to the build and the map is sent too (or give it with `--obfuscation-map <file>`): Abrova Trace then shows real type names in issue titles and breadcrumbs (for example `media: ServerFailure` instead of `media: qfb`).
+
+```
+flutter build apk --release --obfuscate --split-debug-info=build/symbols \
+  --extra-gen-snapshot-options=--save-obfuscation-map=build/symbols/obfuscation.map.json
+npx abrova-trace dart-symbols upload build/symbols
+```
+
 It takes the same `--project`, `--token`, `--api-url` and `--dry-run` options. Each file is sent gzipped, one per request (up to 50 MB gzipped).
 
 ### Android mapping files (minified Android release builds)

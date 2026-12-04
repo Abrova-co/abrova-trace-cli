@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 - 2026-12-04
+
+- `dart-symbols upload` also sends the build's obfuscation map (`obfuscation.map.json` in the folder, or `--obfuscation-map <file>`), written with `--extra-gen-snapshot-options=--save-obfuscation-map=<file>`. Abrova Trace then shows real type names in issue titles and breadcrumbs too.
+- `--project` also takes the Project ID from Project settings.
+
 ## 0.3.0 - 2026-12-04
 
 - `abrova-trace android-mapping upload <path>` uploads the mapping file of a minified Android release build (R8 or ProGuard `mapping.txt`), so its Java and Kotlin crashes show real class, method and file names and lines. `--release` takes the release your app passes to the Trace SDK.
